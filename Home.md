@@ -52,7 +52,7 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
 |------|---------|-------------------|
 |  **Líder de Proyecto** | German Avelino Del Rio Guzman | Coordinación técnica, diseño de arquitectura, despliegue |
 |  **Desarrollador Back-End** | CArlos Armienta Naranjo| Implementación de lógica, API REST, persistencia y seguridad |
-|  **Desarrollador Front-End (Vaadin)** | Cecilia Murao | Diseño de vistas, componentes interactivos y experiencia de usuario |
+|  **Desarrollador Front-End (Vaadin)** | Cecilia Mourão | Diseño de vistas, componentes interactivos y experiencia de usuario |
 |  **Tester / QA** | Carlos Armienta Naranjo | Verificación de requisitos funcionales y pruebas de integración |
 
 ---
