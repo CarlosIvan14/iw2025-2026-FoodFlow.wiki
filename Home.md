@@ -16,12 +16,11 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
 
 ### Objetivos de Negocio
 - **Captación de clientes:** ofrecer una versión base gratuita (*modelo freemium*) que reduzca la barrera de entrada tecnológica.  
-- **Monetización sostenible:** generar ingresos mediante módulos premium y servicios personalizados (soporte, formación, integraciones, etc.).  
 
 ### Objetivos Técnicos
 - Desarrollar una **plataforma modular** basada en arquitectura extensible y mantenible.  
-- Implementar un **front-office** centrado en la experiencia del cliente (pedidos, pagos, carta digital).  
-- Crear un **back-office** potente para la gestión operativa (menús, pedidos, análisis de negocio).  
+- Implementar un **front-office** centrado en la experiencia del cliente (pedidos, pagos, carta digital, pedidos a domicilio).  
+- Crear un **back-office** potente para la gestión operativa (menús, pedidos, análisis de negocio, inventariado).  
 - Aplicar buenas prácticas de **ingeniería web**: seguridad, escalabilidad, documentación y testing.
 
 ---
@@ -38,11 +37,11 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
   - Gestión de pedidos  
   - Control de estado  
   - Configuración dinámica de menús  
-  - Panel de análisis de negocio  
+  - Panel de análisis de negocio 
+  - Inventariado 
 
 ### No incluido 
 - Aplicación móvil nativa  
-- Integraciones con plataformas externas (Uber Eats, Glovo, etc.) en la primera fase  
 - Sistema de reservas o fidelización de clientes
 
 ---
