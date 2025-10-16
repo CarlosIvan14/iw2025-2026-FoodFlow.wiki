@@ -3,7 +3,9 @@
 **Grado en Ingeniería Informática – Universidad de Cádiz**
 
 **German Avelino Del Rio Guzman**
+
 **Carlos Ivan Armenta Naranjo**
+
 **Cecilia Mourao Carvalhedo Mesquita**
 ---
 
