@@ -1,8 +1,9 @@
 # Sistema de Gestión Integral para Locales de Comida Rápida  
 **Proyecto de Prácticas · Ingeniería Web (2025-2026)**    
 **Grado en Ingeniería Informática – Universidad de Cádiz**
+
 **German Avelino Del Rio Guzman**
-Carlos Ivan Armenta Naranjo**
+**Carlos Ivan Armenta Naranjo**
 **Cecilia Mourao Carvalhedo Mesquita**
 ---
 
