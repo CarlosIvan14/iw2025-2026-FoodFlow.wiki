@@ -1,0 +1,164 @@
+02 Especificación de Requisitos del Sistema
+1. Introducción
+1.1 Propósito del Documento
+El propósito de este documento es describir de forma detallada los requisitos funcionales y no funcionales del sistema de punto de venta e inventario para Restaurantes de Comida Rápida. Estos requisitos servirán como base para el diseño, desarrollo y validación del software, intentando asegurar que se cumplan los lineamientos técnicos definidos por el proyecto.
+1.2 Alcance del Sistema
+El sistema permitirá a restaurantes pequeños gestionar sus operaciones diarias, incluyendo ventas, inventario, pedidos, gestión de menú digital y visualización del mismo. El proyecto está contemplado para ser desarrollado con un frontend en Vaadin 24+, un backend en Spring Boot 6 y una base de datos relacional, priorizando la escalabilidad, personalización y facilidad de uso para el usuario final.
+Los actores involucrados son administradores, meseros, cocineros y clientes.
+1.3 Definiciones y Siglas
+Término/Sigla
+Definición
+POS
+Punto de Venta
+UI
+Interfaz de Usuario
+DBMS
+Sistema de gestión de base de datos
+CRUD
+Create, Read, Update, Delete
+RF
+Requisito Funcional
+RNF
+Requisito No Funcional
+
+2. Descripción General
+2.1 Perspectiva del Producto
+El producto será desarrollado de manera open-source parte de un start-up, buscando que el sistema esté compuesto por un backend en Spring Boot, un frontend en Vaadin, y una base de datos relacional conectándose mediante servicios REST internos, aunque la UI estará construida principalmente en Vaadin Server-Side Rendering (SSR).
+2.2 Funcionalidades Principales
+Manejo de productos e inventario.
+Registro y seguimiento de ventas.
+Gestión de pedidos locales y a domicilio.
+Control de caja y reportes administrativos.
+Menú digital para visualización pública
+Análisis del negocio
+2.3 Restricciones
+El sistema debe ejecutarse en entornos con Java 17 o superior.
+La base de datos debe ser PostgreSQL.
+Control de acceso basado en roles.
+3. Requisitos Funcionales (RF)
+Código
+Requisito
+Descripción
+Actor Principal
+RF-01
+Gestión de Usuarios
+Crear, editar, visualizar y eliminar usuarios por roles definidos
+Administrador
+RF-02
+Inicio de Sesión
+El sistema permitirá a los usuarios iniciar sesión según su rol y credenciales.
+Todos
+RF-03
+Gestión de Productos
+CRUD de productos con nombre, precio, stock y categoría.
+Administrador
+RF-04
+Control de Inventario
+El sistema actualizará el inventario automáticamente al registrar ventas o pedidos.
+Administrador / Mesero
+RF-05
+Registro de Ventas
+El sistema permitirá generar una venta, calcular el total, aplicar descuentos y generar un ticket.
+Mesero
+RF-06
+Detalle de Venta
+El sistema registrará los productos asociados a cada venta.
+Sistema
+RF-07
+Gestión de Pedidos
+El sistema permitirá crear, modificar y actualizar pedidos, con estados (pendiente, en preparación, entregado).
+Mesero / Cocinero
+RF-08
+Menú Digital
+El sistema ofrecerá un menú digital consultable desde navegador o QR.
+Cliente
+RF-09
+Reportes de Ventas
+El sistema generará reportes diarios, semanales y mensuales de ventas totales.
+Administrador
+RF-10
+Gestión de Categorías
+El sistema permitirá crear y asignar categorías de productos.
+Administrador
+RF-11
+Control de Caja
+El sistema permitirá registrar la apertura y cierre de caja con control de efectivo.
+Administrador / Mesero
+RF-12
+Seguimiento de Pedidos a Domicilio
+El sistema permitirá registrar dirección, contacto y estado de entrega de cada pedido.
+Mesero
+RF-13
+Análisis del negocio
+El sistema permitirá mostrar un dashboard con análisis y reportes de ventas y utilidades del negocio.
+Administrador
+
+4. Requisitos No Funcionales (RNF)
+Código
+Requisito
+Descripción
+Tipo
+RNF-01
+Rendimiento
+Las respuestas del sistema no deben exceder los 2 segundos en operaciones normales.
+Rendimiento
+RNF-02
+Disponibilidad
+El sistema deberá tener una disponibilidad del 99% durante el horario de operación.
+Disponibilidad
+RNF-03
+Seguridad
+El acceso a los datos se controlará mediante roles y autenticación segura (Spring Security + JWT).
+Seguridad
+RNF-04
+Escalabilidad
+La arquitectura permitirá agregar módulos futuros (por ejemplo, reservas o facturación).
+Arquitectura
+RNF-05
+Mantenibilidad
+El código deberá ser estandarizado y documentado.
+Mantenimiento
+RNF-06
+Usabilidad
+La UI debe ser clara, intuitiva, responsive y accesible.
+Usabilidad
+RNF-07
+Compatibilidad
+Compatible con navegadores modernos (Chrome, Edge, Firefox).
+Compatibilidad
+
+5. Reglas de Negocio
+Código
+Regla
+Descripción
+RN-01
+Stock no negativo
+No se permitirá registrar ventas o pedidos si el stock disponible es insuficiente.
+RN-02
+Ticket obligatorio
+Cada venta deberá generar un ticket con folio único.
+RN-03
+Pedido con dirección
+Los pedidos a domicilio deberán incluir dirección y teléfono.
+RN-04
+Cierre de caja diario
+El sistema requerirá cerrar caja al finalizar el día.
+RN-05
+Un usuario por sesión
+No se permitirá iniciar sesión con el mismo usuario en múltiples dispositivos simultáneamente.
+
+6. Supuestos
+Los usuarios tienen acceso a conexión a internet estable.
+Los restaurantes operan con un solo punto de venta principal por local.
+Los administradores tienen conocimientos básicos de informática.
+Los usuarios tiene dispositivos compatibles con navegadores modernos
+7. Criterios de Aceptación
+El sistema permite registrar una venta en menos de 30 segundos.
+El menú digital es accesible desde un navegador móvil mediante QR.
+Los reportes muestran datos precisos de ventas e inventario.
+Los reportes de análisis de negocio muestran las gráficas de ventas y utilidades.
+El sistema permite realizar pedidos a domicilio.
+8. Requisitos Pendientes o en Evaluación
+Integración con sistemas de pago (Stripe, PayPal).
+Módulo de facturación electrónica (dependerá del país).
+Implementación de gestión de inventario de manera inteligente.
