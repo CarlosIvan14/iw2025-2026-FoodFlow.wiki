@@ -56,10 +56,10 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
 
 | Rol | Nombre | Responsabilidades |
 |------|---------|-------------------|
-|  **Líder de Proyecto** | German Avelino Del Rio Guzman | Coordinación técnica, diseño de arquitectura, despliegue |
-|  **Desarrollador Back-End** | CArlos Armienta Naranjo| Implementación de lógica, API REST, persistencia y seguridad |
-|  **Desarrollador Front-End (Vaadin)** | Cecilia Mourão | Diseño de vistas, componentes interactivos y experiencia de usuario |
-|  **Tester / QA** | Carlos Armienta Naranjo | Verificación de requisitos funcionales y pruebas de integración |
+|  **Líder de Proyecto** | Carlos Ivan Armenta Naranjo | Coordinación técnica, diseño de arquitectura, despliegue |
+|  **Desarrollador Back-End** | German Avelino Del Rio Guzman, Cecília Mourão Carvalhedo Mesquit,| Implementación de lógica, API REST, persistencia y seguridad |
+|  **Desarrollador Front-End (Vaadin)** | Carlos Ivan Armenta Naranjo,Cecília Mourão Carvalhedo Mesquita  | Diseño de vistas, componentes interactivos y experiencia de usuario |
+|  **Tester / QA** | German Avelino Del Rio Guzman| Verificación de requisitos funcionales y pruebas de integración |
 
 ---
 
@@ -70,10 +70,8 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
 | Lenguaje principal | **Java 17 / 21 (LTS)** | Base del sistema, compatibilidad con Spring 6 |
 | Framework backend | **Spring Framework 6** | Inyección de dependencias, REST API, seguridad, acceso a datos |
 | Framework frontend | **Vaadin 24+** | UI moderna y responsiva completamente en Java |
-| Base de datos | **PostgreSQL / H2 (dev)** | Persistencia relacional con ORM de Spring Data |
+| Base de datos | **MySQL(PHPMyAdmin)** | Persistencia relacional con ORM de Spring Data |
 | Control de versiones | **Git + GitHub** | Gestión de código, issues, PRs y documentación |
-| Despliegue | **Docker / Tomcat / Vercel (según entorno)** | Entorno de ejecución y distribución |
-| Testing | **JUnit, Mockito** | Pruebas unitarias e integración |
 
 ---
 
@@ -127,7 +125,6 @@ El sistema busca **revolucionar el sector de la restauración** al proporcionar 
 - [Vaadin 24+ Documentation](https://vaadin.com/docs/latest)  
 - [Java 17 Features](https://openjdk.org/projects/jdk/17/)  
 - [GitHub Projects Guide](https://docs.github.com/en/issues/planning-and-tracking-with-projects)  
-- [JUnit 5 Testing Framework](https://junit.org/junit5/)
 
 ---
 
