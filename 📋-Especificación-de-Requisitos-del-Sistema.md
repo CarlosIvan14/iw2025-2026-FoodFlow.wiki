@@ -1,4 +1,4 @@
-# 📋 Especificación de Requisitos del Sistema - FoodFlow POS
+# 📋 02 Especificación de Requisitos del Sistema - FoodFlow POS
 
 ## 1. Introducción
 
@@ -190,46 +190,412 @@ ServiceSession (Sesión)
 
 ---
 
-## 7. Casos de Uso Principales
+## 7. Casos de Uso Detallados
 
-### 7.1 Cliente - Menú Digital
+### 7.1 CLIENTE
 
-1. Cliente accede al menú digital mediante navegador o QR
-2. Visualiza categorías y productos disponibles
-3. Agrega productos al carrito
-4. Realiza pedido con opción local o a domicilio
-5. Proporciona dirección y contacto (si es a domicilio)
-6. Realiza pago
-7. Recibe confirmación y puede rastrear pedido
+#### UC-C001: Registrarse
+- **Descripción**: Cliente crea una cuenta en el sistema
+- **Precondiciones**: Usuario no autenticado
+- **Pasos**:
+  1. Accede a formulario de registro
+  2. Ingresa email, nombre, teléfono y contraseña
+  3. Sistema valida datos
+  4. Crea cuenta y envía confirmación por email
+  5. Redirige a login
+- **Postcondiciones**: Cuenta creada, usuario puede iniciar sesión
 
-### 7.2 Mesero - Creación de Pedido
+#### UC-C002: Ver Menú Digital
+- **Descripción**: Cliente visualiza catálogo de productos
+- **Precondiciones**: Usuario autenticado o anónimo
+- **Pasos**:
+  1. Accede a MenuView
+  2. Visualiza categorías de productos
+  3. Filtra por categoría
+  4. Ve descripción, precio e imagen de cada producto
+- **Postcondiciones**: Cliente visualiza menú disponible
 
-1. Mesero abre sesión de mesa
-2. Toma pedido del cliente
-3. Crea orden en sistema
-4. Agrega líneas de pedido (productos)
-5. Envía a cocina
-6. Recibe confirmación de preparación
-7. Entrega al cliente
-8. Procesa pago
-9. Cierra sesión
+#### UC-C003: Buscar/Filtrar Productos
+- **Descripción**: Cliente busca productos específicos
+- **Precondiciones**: Menú digital visible
+- **Pasos**:
+  1. Ingresa criterio de búsqueda (nombre, categoría, precio)
+  2. Sistema filtra productos en tiempo real
+  3. Muestra resultados coincidentes
+- **Postcondiciones**: Productos filtrados mostrados
 
-### 7.3 Cocinero - Preparación de Pedidos
+#### UC-C004: Ver Detalles de Producto
+- **Descripción**: Cliente revisa información detallada de un producto
+- **Precondiciones**: Producto visible en menú
+- **Pasos**:
+  1. Selecciona un producto
+  2. Sistema muestra: nombre, descripción completa, precio, disponibilidad, imagen grande
+  3. Cliente puede agregar al carrito
+- **Postcondiciones**: Detalles visualizados
 
-1. Cocinero visualiza pedidos pendientes
-2. Marca orden como "EN_PREPARACIÓN"
-3. Prepara productos
-4. Marca como "LISTO"
-5. Notifica a mesero de disponibilidad
+#### UC-C005: Gestionar Carrito
+- **Descripción**: Cliente agrega/modifica productos en carrito
+- **Precondiciones**: Productos disponibles
+- **Pasos**:
+  1. Agrega producto al carrito (cantidad)
+  2. Visualiza carrito con total
+  3. Puede modificar cantidades o eliminar productos
+  4. Ve subtotal, impuestos y total final
+- **Postcondiciones**: Carrito actualizado
 
-### 7.4 Administrador - Gestión Completa
+#### UC-C006: Crear Pedido Online
+- **Descripción**: Cliente realiza un pedido desde el menú digital
+- **Precondiciones**: Carrito con productos, usuario autenticado
+- **Pasos**:
+  1. Selecciona tipo: "Local" o "Delivery"
+  2. Si delivery → elige dirección de entrega
+  3. Ingresa comentarios especiales
+  4. Confirma pedido
+  5. Sistema genera Order con estado PENDING
+- **Postcondiciones**: Pedido creado, Order en BD
+- **Flujos alternativos**: Stock insuficiente → Aviso al cliente
 
-1. Accede a dashboard de análisis
-2. Visualiza reportes de ventas y utilidades
-3. Gestiona productos y categorías
-4. Gestiona usuarios y roles
-5. Controla caja y realiza cierre diario
-6. Exporta reportes
+#### UC-C007: Seleccionar Método de Pago
+- **Descripción**: Cliente elige cómo pagar
+- **Precondiciones**: Pedido creado
+- **Pasos**:
+  1. Visualiza opciones: CASH, CARD, TRANSFER, VOUCHER
+  2. Si CARD/TRANSFER: datos de pago
+  3. Confirma método
+- **Postcondiciones**: Método de pago seleccionado (solo delivery)
+
+#### UC-C008: Elegir Dirección de Entrega
+- **Descripción**: Cliente selecciona o crea dirección para delivery
+- **Precondiciones**: Pedido tipo delivery
+- **Pasos**:
+  1. Visualiza direcciones guardadas
+  2. Selecciona existente o crea nueva
+  3. Ingresa: calle, número, complemento, ciudad, estado, CP, referencia
+  4. Confirma
+- **Postcondiciones**: Dirección asignada a Order
+
+#### UC-C009: Ver Historial de Pedidos
+- **Descripción**: Cliente consulta pedidos anteriores
+- **Precondiciones**: Usuario autenticado con pedidos registrados
+- **Pasos**:
+  1. Accede a HistorialPedidosView
+  2. Visualiza lista de pedidos (fecha, estado, total)
+  3. Filtra por fecha o estado
+  4. Selecciona pedido para ver detalles
+- **Postcondiciones**: Historial mostrado
+
+#### UC-C010: Ver Estado/Rastreo del Pedido
+- **Descripción**: Cliente monitorea progreso de pedido
+- **Precondiciones**: Pedido en estado ON_THE_WAY o DELIVERED
+- **Pasos**:
+  1. Selecciona pedido del historial
+  2. Visualiza estado actual (PENDING, IN_PREPARATION, LISTO, ON_THE_WAY, DELIVERED)
+  3. Ve fecha estimada de entrega
+  4. Para delivery: visualiza ubicación del repartidor (si disponible)
+- **Postcondiciones**: Estado actualizado en tiempo real
+
+#### UC-C011: Ver Analytics/Reportes
+- **Descripción**: Cliente consulta resumen de gastos
+- **Precondiciones**: Usuario autenticado (Cliente)
+- **Pasos**:
+  1. Accede a AnalyticsView personal
+  2. Visualiza: total gastado, número de pedidos, categoría favorita
+  3. Filtra por período
+- **Postcondiciones**: Datos personales mostrados
+
+---
+
+### 7.2 MESERO
+
+#### UC-M001: Iniciar Sesión
+- **Descripción**: Mesero accede al sistema
+- **Precondiciones**: Usuario con rol MESERO registrado
+- **Pasos**:
+  1. Accede a LoginView
+  2. Ingresa email y contraseña
+  3. Sistema autentica y valida rol
+  4. Redirige a menú principal
+- **Postcondiciones**: Sesión abierta, acceso a vistas de mesero
+
+#### UC-M002: Ver Mapa de Mesas
+- **Descripción**: Mesero visualiza estado de todas las mesas
+- **Precondiciones**: Mesero autenticado
+- **Pasos**:
+  1. Accede a DashboardMesasView
+  2. Visualiza plano con mesas (posición x, y)
+  3. Cada mesa muestra: código, capacidad, estado (LIBRE, OCUPADA, RESERVADA)
+  4. Código de color según estado
+- **Postcondiciones**: Mapa de mesas mostrado en tiempo real
+
+#### UC-M003: Abrir Sesión de Mesa
+- **Descripción**: Mesero inicia sesión de servicio para una mesa
+- **Precondiciones**: Mesa en estado LIBRE
+- **Pasos**:
+  1. Selecciona mesa en DashboardMesasView
+  2. Sistema crea ServiceSession (estado OPEN)
+  3. Asigna mesero a la sesión
+  4. Cambia estado de mesa a OCUPADA
+  5. Abre orden vacía asociada
+- **Postcondiciones**: ServiceSession creada, mesa OCUPADA
+
+#### UC-M004: Crear Orden Manual
+- **Descripción**: Mesero crea pedido de cliente presencial
+- **Precondiciones**: Sesión de mesa abierta
+- **Pasos**:
+  1. Toma pedido verbal del cliente
+  2. Accede a CrearOrdenView
+  3. Selecciona mesa/sesión
+  4. Agrega líneas de pedido (productos, cantidad, comentarios)
+  5. Calcula total
+  6. Confirma orden → estado PENDING
+- **Postcondiciones**: Order creada con OrderItems
+
+#### UC-M005: Agregar Nota al Pedido
+- **Descripción**: Mesero agrega comentarios especiales
+- **Precondiciones**: Orden creada
+- **Pasos**:
+  1. En CrearOrdenView, selecciona línea de pedido
+  2. Ingresa comentario (ej: "Sin cebolla", "Extra picante")
+  3. Sistema guarda en OrderItem.comment
+- **Postcondiciones**: Comentario registrado
+
+#### UC-M006: Enviar Pedido a Cocina
+- **Descripción**: Mesero envía orden a preparación
+- **Precondiciones**: Orden con líneas de pedido
+- **Pasos**:
+  1. En CrearOrdenView, selecciona "Enviar a Cocina"
+  2. Sistema cambia Order.status → IN_PREPARATION
+  3. Notifica a CocinaView
+  4. Marca pedido en cocina como pendiente
+- **Postcondiciones**: Orden en preparación, visible en cocina
+
+#### UC-M007: Ver Pedidos Pendientes
+- **Descripción**: Mesero visualiza órdenes activas de su mesa
+- **Precondiciones**: Sesión de mesa activa
+- **Pasos**:
+  1. Visualiza lista de órdenes abiertas en mesa
+  2. Muestra: productos, cantidad, estado (PENDING, IN_PREPARATION, LISTO)
+  3. Actualización en tiempo real
+- **Postcondiciones**: Pedidos mostrados
+
+#### UC-M008: Cerrar Sesión de Mesa
+- **Descripción**: Mesero finaliza servicio en mesa
+- **Precondiciones**: Sesión activa, todas las órdenes pagadas
+- **Pasos**:
+  1. Selecciona mesa en DashboardMesasView
+  2. Sistema valida que no haya órdenes PENDING
+  3. Cierra ServiceSession (estado CLOSED)
+  4. Cambia mesa a estado LIBRE
+  5. Calcula total de sesión
+- **Postcondiciones**: Sesión cerrada, mesa disponible
+
+---
+
+### 7.3 COCINERO
+
+#### UC-K001: Ver Pedidos Pendientes
+- **Descripción**: Cocinero visualiza órdenes a preparar
+- **Precondiciones**: Cocinero autenticado
+- **Pasos**:
+  1. Accede a CocinaView
+  2. Visualiza lista de órdenes con estado IN_PREPARATION
+  3. Ve: número de orden, cliente, productos (cantidad, comentarios)
+  4. Ordena por prioridad (tiempo)
+- **Postcondiciones**: Órdenes mostradas
+
+#### UC-K002: Marcar en Preparación
+- **Descripción**: Cocinero indica que comienza a preparar
+- **Precondiciones**: Orden en estado PENDING desde cocina
+- **Pasos**:
+  1. Selecciona orden de la lista
+  2. Hace clic "Marcar en Preparación"
+  3. Sistema actualiza Order.status → IN_PREPARATION
+  4. Orden desaparece de "Nuevas" y aparece en "En Preparación"
+- **Postcondiciones**: Orden marcada como en preparación
+
+#### UC-K003: Marcar Pedido Listo
+- **Descripción**: Cocinero indica que orden está lista
+- **Precondiciones**: Orden en IN_PREPARATION
+- **Pasos**:
+  1. Termina de preparar productos
+  2. Selecciona orden
+  3. Hace clic "Marcar Listo"
+  4. Sistema actualiza Order.status → LISTO
+  5. Notifica al mesero (AlertNotification)
+  6. Orden aparece en "Listas para servir"
+- **Postcondiciones**: Orden lista para entregar
+
+---
+
+### 7.4 CAJERO
+
+#### UC-CA001: Procesar Cobro
+- **Descripción**: Cajero registra pago de orden
+- **Precondiciones**: Orden lista (LISTO o ON_THE_WAY) o completada, cliente solicita pago
+- **Pasos**:
+  1. Accede a DashboardCajaView
+  2. Selecciona orden a cobrar
+  3. Visualiza total
+  4. Selecciona método de pago: CASH, CARD, TRANSFER, VOUCHER, OTHER
+  5. Si CARD: procesa transacción
+  6. Confirma pago → crea Payment con status APPROVED
+  7. Sistema actualiza Order.status → PAGADO
+- **Postcondiciones**: Payment registrado, orden pagada
+- **Flujos alternativos**: Pago fallido → status FAILED, reintenta
+
+#### UC-CA002: Emitir Recibo PDF
+- **Descripción**: Genera ticket de compra
+- **Precondiciones**: Pago completado (extends UC-CA001)
+- **Pasos**:
+  1. Sistema genera PDF con:
+     - Folio único (transactionId)
+     - Fecha/Hora
+     - Items de orden con precios
+     - Subtotal, impuestos, total
+     - Método de pago
+  2. Imprime o envía al cliente
+- **Postcondiciones**: Recibo generado
+
+#### UC-CA003: Registrar Propina
+- **Descripción**: Registra propina del cliente
+- **Precondiciones**: Pago completado (extends UC-CA001)
+- **Pasos**:
+  1. Cajero pregunta propina
+  2. Ingresa monto en DashboardCajaView
+  3. Sistema actualiza Payment.tip
+  4. Añade al total
+- **Postcondiciones**: Propina registrada
+
+#### UC-CA004: Cierre de Caja
+- **Descripción**: Cajero cierra caja diaria
+- **Precondiciones**: Final de turno, todas las órdenes procesadas
+- **Pasos**:
+  1. Accede a DashboardCajaView
+  2. Visualiza resumen: total en caja, pagos registrados, propinas
+  3. Realiza conteo físico de efectivo
+  4. Compara con total registrado
+  5. Registra diferencias (si las hay)
+  6. Genera reporte de cierre
+  7. Sistema bloquea nuevas transacciones hasta próximo día
+- **Postcondiciones**: Caja cerrada, reporte generado
+
+---
+
+### 7.5 REPARTIDOR
+
+#### UC-R001: Tomar Pedido Delivery
+- **Descripción**: Repartidor selecciona pedido a entregar
+- **Precondiciones**: Pedidos en estado LISTO asignados a delivery
+- **Pasos**:
+  1. Accede a vista de repartidor
+  2. Visualiza lista de pedidos listos (LISTO, estado delivery)
+  3. Selecciona pedido
+  4. Confirma que recibió paquete
+  5. Sistema actualiza Order.status → ON_THE_WAY
+- **Postcondiciones**: Pedido asignado a repartidor
+
+#### UC-R002: Marcar en Camino
+- **Descripción**: Repartidor inicia entrega
+- **Precondiciones**: Pedido tomado (ON_THE_WAY)
+- **Pasos**:
+  1. Confirma salida del restaurante
+  2. Sistema registra timestamp de partida
+  3. Inicia rastreo de ubicación (GPS si disponible)
+  4. Notifica al cliente
+- **Postcondiciones**: Rastreo activo
+
+#### UC-R003: Marcar Entregado
+- **Descripción**: Repartidor confirma entrega completada
+- **Precondiciones**: Pedido en ON_THE_WAY
+- **Pasos**:
+  1. Llega a dirección de cliente
+  2. Entrega paquete
+  3. Obtiene firma/confirmación (si aplica)
+  4. En sistema: hace clic "Marcar Entregado"
+  5. Sistema actualiza Order.status → DELIVERED
+  6. Registra timestamp de entrega
+- **Postcondiciones**: Pedido entregado, finalizado
+
+---
+
+### 7.6 ADMINISTRADOR
+
+#### UC-A001: Iniciar Sesión
+- **Descripción**: Admin accede al sistema con credenciales
+- **Precondiciones**: Usuario rol ADMIN registrado
+- **Pasos**:
+  1. LoginView
+  2. Autentica con JWT
+  3. Redirige a panel principal
+- **Postcondiciones**: Sesión admin abierta
+
+#### UC-A002: Gestionar Usuarios
+- **Descripción**: Admin crea, edita, elimina usuarios
+- **Precondiciones**: Admin autenticado
+- **Pasos**:
+  1. Accede a AdminUserView
+  2. Ve lista de usuarios con roles (ADMIN, MESERO, COCINERO, CAJERO, REPARTIDOR, CLIENTE)
+  3. CRUD: Crear usuario → asigna email, nombre, rol, contraseña
+  4. Editar: modifica datos
+  5. Eliminar: desactiva usuario
+  6. Sistema registra auditoría
+- **Postcondiciones**: Usuarios gestionados
+
+#### UC-A003: Gestionar Categorías
+- **Descripción**: Admin crea y modifica categorías de productos
+- **Precondiciones**: Admin autenticado
+- **Pasos**:
+  1. Accede a AdminCategoryView
+  2. CRUD: Crear, editar, eliminar categorías
+  3. Cada categoría: nombre, descripción
+- **Postcondiciones**: Categorías actualizadas
+
+#### UC-A004: Gestionar Productos
+- **Descripción**: Admin administra catálogo de productos
+- **Precondiciones**: Admin autenticado
+- **Pasos**:
+  1. Accede a AdminProductView
+  2. CRUD completo de Product:
+     - Crear: nombre, descripción, precio (BigDecimal), stock, categoría, imagen
+     - Editar: actualiza datos
+     - Eliminar: marca como inactivo (soft delete)
+  3. Carga imágenes a S3
+- **Postcondiciones**: Productos en catálogo
+
+#### UC-A005: Gestionar Inventario
+- **Descripción**: Admin visualiza y ajusta niveles de stock
+- **Precondiciones**: Admin autenticado
+- **Pasos**:
+  1. Accede a AdminInventarioView
+  2. Ve todos los productos con stock actual
+  3. Filtros: bajo stock, agotado, categoría
+  4. Ajusta stock manualmente
+  5. Sistema registra auditoría
+- **Postcondiciones**: Stock actualizado
+
+#### UC-A006: Ver Analytics/Reportes
+- **Descripción**: Admin visualiza dashboards de negocio
+- **Precondiciones**: Admin autenticado
+- **Pasos**:
+  1. Accede a AnalyticsAdminView
+  2. Visualiza gráficas:
+     - Ventas por día/mes
+     - Productos más vendidos
+     - Utilidades/ganancia
+     - Comparativa períodos
+  3. Filtra por fecha, categoría, tipo de pago
+- **Postcondiciones**: Reportes generados
+
+#### UC-A007: Control de Caja
+- **Descripción**: Admin realiza cierre de caja diario
+- **Precondiciones**: Admin autenticado, final del día
+- **Pasos**:
+  1. Accede a DashboardCajaView (vista admin)
+  2. Ve resumen de todas las transacciones
+  3. Valida cuadratura con pagos
+  4. Registra cierre diario
+  5. Sistema bloquea nuevas transacciones
+- **Postcondiciones**: Caja cerrada, reporte guardado
 
 ---
 
