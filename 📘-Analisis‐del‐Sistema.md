@@ -25,7 +25,7 @@ El sistema soporta múltiples roles y controla el acceso a las funcionalidades m
 
 El siguiente diagrama representa las interacciones principales entre los actores y el sistema FoodFlow POS.
 
-![Diagrama de Casos de Uso](DIagrama%20de%20casos%20de%20uso.png)
+![Diagrama de Casos de Uso](https://github.com/CarlosIvan14/iw2025-2026-FoodFlow/blob/main/docs/DIagrama%20de%20casos%20de%20uso.png)
 
 **Observaciones:**
 - El cliente puede crear pedidos desde el menú digital.
@@ -38,7 +38,7 @@ El siguiente diagrama representa las interacciones principales entre los actores
 
 El modelo de clases describe las entidades principales del dominio y sus relaciones.
 
-![Modelo de Clases del Dominio](Diagrama%20clases%20de%20dominio.png)
+![Modelo de Clases del Dominio](https://github.com/CarlosIvan14/iw2025-2026-FoodFlow/blob/main/docs/Diagrama%20clases%20de%20dominio.png)
 
 **Aspectos clave:**
 - Uso de `OrderItem` con **snapshots** para preservar históricos.
