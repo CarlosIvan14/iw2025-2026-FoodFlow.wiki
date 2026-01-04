@@ -18,11 +18,11 @@ La comunicación se realiza mediante HTTPS y JDBC/JPA.
 
 ---
 
-## 2. Diagrama de Componentes (Capas)
+## 2. Diagrama de Capas
 
 El sistema sigue una arquitectura en capas bien definida.
 
-![Diagrama de Componentes](Diagrama%20componentes.png)
+![Diagrama de Capas](Diagrama%20componentes.png)
 
 **Capas del sistema:**
 - Presentación (UI Vaadin)
