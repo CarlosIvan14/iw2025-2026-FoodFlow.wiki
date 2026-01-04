@@ -1,4 +1,4 @@
-# 📋 02 Especificación de Requisitos del Sistema - FoodFlow POS
+# 📋 Especificación de Requisitos del Sistema - FoodFlow POS
 
 ## 1. Introducción
 
