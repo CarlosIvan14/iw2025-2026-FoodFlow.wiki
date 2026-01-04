@@ -5,7 +5,7 @@
 
 FoodFlow POS se despliega como una aplicación web centralizada accesible desde navegadores web.
 
-![Diagrama de Arquitectura Física](Diagrama%20arquitectura.png)
+![Diagrama de Arquitectura Física](https://github.com/CarlosIvan14/iw2025-2026-FoodFlow/blob/main/docs/Diagrama%20arquitectura.png)
 
 **Componentes principales:**
 - Cliente web (PC / móvil)
