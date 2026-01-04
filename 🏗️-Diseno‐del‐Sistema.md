@@ -22,8 +22,7 @@ La comunicación se realiza mediante HTTPS y JDBC/JPA.
 
 El sistema sigue una arquitectura en capas bien definida.
 
-![Diagrama de Capas](Diagrama%20componentes.png)
-
+![Diagrama de Capas](https://github.com/CarlosIvan14/iw2025-2026-FoodFlow/blob/main/docs/Diagrama%20capas.png)
 **Capas del sistema:**
 - Presentación (UI Vaadin)
 - Controladores
