@@ -1,0 +1,37 @@
+
+# 🏗️ Diseño del Sistema
+
+## 1. Arquitectura Física
+
+FoodFlow POS se despliega como una aplicación web centralizada accesible desde navegadores web.
+
+![Diagrama de Arquitectura Física](Diagrama%20arquitectura.png)
+
+**Componentes principales:**
+- Cliente web (PC / móvil)
+- Servidor de aplicación (Spring Boot + Vaadin)
+- Base de datos relacional (MySQL / PostgreSQL)
+- Servicio de almacenamiento de imágenes
+- Servicio de correo electrónico
+
+La comunicación se realiza mediante HTTPS y JDBC/JPA.
+
+---
+
+## 2. Diagrama de Componentes (Capas)
+
+El sistema sigue una arquitectura en capas bien definida.
+
+![Diagrama de Componentes](Diagrama%20componentes.png)
+
+**Capas del sistema:**
+- Presentación (UI Vaadin)
+- Controladores
+- Servicios (lógica de negocio)
+- Repositorios (JPA)
+- Dominio (entidades)
+- Infraestructura (seguridad, email, almacenamiento, base de datos)
+
+Esta separación mejora la mantenibilidad y escalabilidad del sistema.
+
+---
