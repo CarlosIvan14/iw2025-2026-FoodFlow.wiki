@@ -4,25 +4,6 @@
 **Fecha**: 04 de Enero de 2026  
 **Repositorio**: https://github.com/CarlosIvan14/iw2025-2026-FoodFlow
 
----
-
-## Resumen Ejecutivo
-
-| Categoría | Total Tácticas | Implementadas (SI) | Parcial | No Implementadas | Puntuación |
-|---|---|---|---|---|---|
-| **Compatibilidad** | 5 | 1 | 0 | 4 | 2.5 / 12.5 |
-| **Eficiencia** | 8 | 1 | 1 | 6 | 3.75 / 20 |
-| **Fiabilidad** | 7 | 3 | 0 | 4 | 7.5 / 17.5 |
-| **Mantenibilidad** | 7 | 1 | 0 | 6 | 2.5 / 17.5 |
-| **Portabilidad** | 2 | 1 | 0 | 1 | 2.5 / 5 |
-| **Seguridad** | 10 | 4 | 0 | 6 | 10 / 25 |
-| **Usabilidad** | 4 | 3 | 0 | 1 | 7.5 / 10 |
-| **TOTAL** | **43** | **14** | **1** | **28** | **35.75 / 107.5** |
-
-**Porcentaje Completado**: 33.3%
-
----
-
 ## 1. COMPATIBILIDAD - Producción y Consumo de Servicios
 
 ### ✅ 1.1 Producción de Servicios Web (REST API) - IMPLEMENTADO
