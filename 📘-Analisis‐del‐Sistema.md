@@ -48,26 +48,3 @@ El modelo de clases describe las entidades principales del dominio y sus relacio
 
 ---
 
-## 5. Modelo de Interfaz de Usuario
-
-El sistema cuenta con una interfaz web desarrollada con Vaadin Flow.
-El siguiente diagrama muestra las pantallas principales y su navegación.
-
-```mermaid
-flowchart TB
-  Login["/login\nLoginView\n- LoginForm\n- Link Register"] --> Menu["/\nMenuView (Cliente)\n- Grid productos\n- Filtro/busqueda\n- Carrito"]
-  Register["/register\nRegisterView"] --> Login
-
-  Menu --> Detalle["Detalle producto"]
-  Menu --> Carrito["Carrito"]
-  Carrito --> Checkout["Checkout\nConfirmar pedido"]
-
-  Checkout --> ClienteHist["/pedidos-cliente\nHistorial"]
-  ClienteHist --> Track["Estado del pedido"]
-
-  Mesas["/mesas\nDashboardMesasView"] --> CrearOrden["/crear-orden"]
-  CrearOrden --> Cocina["/cocina"]
-  Cocina --> Caja["/admin/caja"]
-
-  MainLayout["MainLayout"] --- Menu
-  MainLayout --- Mesas
